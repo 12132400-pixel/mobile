@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Interactive Weather & Outfit Advisor
 CSCI410 — Mobile Application | Project starter / first working version
 
@@ -133,3 +134,6 @@ Suggested manual Flutter checks: run the sample flow, search multiple cities, ch
 - Shared preferences: https://pub.dev/packages/shared_preferences
 
 Open-Meteo's free non-commercial API does not need an API key. Current conditions are based on weather model data, not necessarily direct local station observations. Weather data attribution appears in the app. Internet is needed for fresh searches and updates. The app's only external data requests are to Open-Meteo's public geocoding and weather endpoints.
+=======
+# weather_outfit_advisor
+>>>>>>> 37cbc767dd873e938013d7cfc62f9554b44290fa
