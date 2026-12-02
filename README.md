@@ -1,21 +1,15 @@
-<<<<<<< HEAD
 # Interactive Weather & Outfit Advisor
+
 CSCI410 — Mobile Application | Project starter / first working version
 
-A small Flutter/Dart app based on the seven-slide proposal. The design intentionally uses ordinary Material widgets, simple blue/white colors, four screens, and a few source files. It does not use a database, login, custom server, or AI service.
+A Flutter/Dart application based on the seven-slide proposal. The design uses Material widgets, simple blue/white colors, four screens, and a few source files. It does not use a database, login, custom server, or AI service.
 
-## 1. Preview without installing anything
-
-Extract the ZIP first. Double-click `preview.html` to open it in Chrome or Edge. Click **Try sample weather (offline)** to try the weather view, outfit checklist, and wardrobe. You can also search for a real city if the browser and internet connection allow the API requests. The offline example uses Beirut, Lebanon. The sample numbers are fictional, and explicitly labeled as such.
-
-Important: `preview.html` is an HTML/JavaScript companion that reproduces the Flutter app's screens and behavior. It is NOT compiled Flutter/Dart code. Browser storage may be unavailable for local files in some browsers; in that case the preview still works for the session. It is not part of the mobile application.
-
-## 2. Run the actual Flutter app in a browser (no emulator)
+## 1. Run the Flutter app in a browser
 
 You need Flutter SDK and Chrome or Microsoft Edge, but do not need Android Studio, an emulator, or a phone for this option.
 
 1. Install Flutter using https://docs.flutter.dev/get-started/install (if not installed), and add `flutter/bin` to your PATH.
-2. Open a terminal in the extracted `weather_outfit_advisor` folder (the folder containing `pubspec.yaml`).
+2. Open a terminal in the `weather_outfit_advisor` folder (the folder containing `pubspec.yaml`).
 3. Run:
 
 ```sh
@@ -28,9 +22,9 @@ On Windows, `flutter run -d edge` is another option. `flutter run -d web-server`
 
 To see the mobile-sized layout, shrink the browser window or use its developer tools device toolbar. For a shareable compiled web version use `flutter build web`; output is in `build/web/` and must be served over HTTP rather than opening `index.html` directly.
 
-## 3. Run as a native mobile application (optional)
+## 2. Run as a native mobile application (optional)
 
-The ZIP contains the full handwritten Dart application, dependencies, web runner, and tests. Standard Android/iOS runner files are generated from your installed Flutter SDK to avoid shipping incompatible Gradle or Xcode templates. They are not prebuilt in this ZIP. These scripts create the native runner folders in the project and add Android's Internet permission without replacing the Dart source.
+The project contains the full handwritten Dart application, dependencies, web runner, and tests. Standard Android/iOS runner files are generated from your installed Flutter SDK to avoid shipping incompatible Gradle or Xcode templates. They are not prebuilt in this project. These scripts create the native runner folders in the project and add Android's Internet permission without replacing the Dart source.
 
 Windows (PowerShell, no Python needed):
 
@@ -61,7 +55,7 @@ If you use the manual method, insert the following in `android/app/src/main/Andr
 
 Android: install the Android SDK/build tools and connect a physical Android phone with USB debugging enabled; then run `flutter devices` and `flutter run -d DEVICE_ID` (replace DEVICE_ID with the listed ID). Use `flutter build apk` to build an installable APK at `build/app/outputs/flutter-apk/app-release.apk`. An emulator is not required. iOS: native build requires macOS/Xcode and suitable signing to install on an iPhone. Neither native SDK is required for browser preview.
 
-## 4. Features implemented in source
+## 3. Features implemented in source
 
 | Proposal feature | Implementation |
 |---|---|
@@ -86,9 +80,9 @@ No database is required. `shared_preferences` stores two small JSON strings loca
 
 Rain adds waterproof items and an umbrella when wind is below 35 km/h and there is no thunderstorm; snow adds winter accessories; wind of at least 25 km/h adds a windbreaker; clear or mainly clear skies add sunglasses; hot/humid conditions add breathable fabric. These are intentionally simple, illustrative rules, not a scientifically validated comfort model. A thunderstorm notice discourages unnecessary outdoor activity. No AI/ML is involved.
 
-## 5. Project files
+## 4. Project files
 
-```
+```text
 weather_outfit_advisor/
   lib/
     main.dart           # App UI, screens, navigation and state
@@ -105,12 +99,11 @@ weather_outfit_advisor/
     setup_mobile.py     # Optional standard native runner generator
     test_preview.py     # Optional browser preview smoke tests
   setup_mobile.ps1      # Windows native runner generator
-  preview.html         # Separate no-install browser demo
   pubspec.yaml          # Flutter dependencies
   README.md
 ```
 
-## 6. Testing and limitations
+## 5. Testing and limitations
 
 After installing Flutter, run:
 
@@ -120,11 +113,11 @@ flutter analyze
 flutter test
 ```
 
-The Flutter SDK and Android/iOS build tools were not installed in the creation environment, and external network access was unavailable. Therefore the Dart source was reviewed but NOT compiled or executed, the Flutter tests were not run, native runners were not generated, and the live API was not tested end-to-end. No APK or compiled Flutter web build is included. The standalone browser preview was tested using Chromium/Playwright with mocked weather and local storage: search validation, sample weather, checklist, wardrobe add/filter/delete, simulated storage restoration, API response handling, and offline cache fallback passed. `tools/test_preview.py` contains that test. It is optional and not needed to use the application; it expects Python Playwright and Chromium (set CHROMIUM_PATH if needed).
+The Flutter SDK and Android/iOS build tools were not installed in the creation environment, and external network access was unavailable. Therefore the Dart source was reviewed but NOT compiled or executed, the Flutter tests were not run, native runners were not generated, and the live API was not tested end-to-end. No APK or compiled Flutter web build is included.
 
 Suggested manual Flutter checks: run the sample flow, search multiple cities, check rain/cold/hot suggestions, add a wardrobe item, restart to check persistence, and disconnect the internet to check cached weather fallback.
 
-## 7. Technical references
+## 6. Technical references
 
 - Flutter web setup: https://docs.flutter.dev/platform-integration/web/setup
 - Flutter web building: https://docs.flutter.dev/platform-integration/web/building
@@ -134,6 +127,3 @@ Suggested manual Flutter checks: run the sample flow, search multiple cities, ch
 - Shared preferences: https://pub.dev/packages/shared_preferences
 
 Open-Meteo's free non-commercial API does not need an API key. Current conditions are based on weather model data, not necessarily direct local station observations. Weather data attribution appears in the app. Internet is needed for fresh searches and updates. The app's only external data requests are to Open-Meteo's public geocoding and weather endpoints.
-=======
-# weather_outfit_advisor
->>>>>>> 37cbc767dd873e938013d7cfc62f9554b44290fa
